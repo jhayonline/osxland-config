@@ -8,6 +8,13 @@ export function notch() -> Notch {
         # enabled: true,              # the dynamic notch at the top of the screen
         # open_on_hover: true,        # open it when the pointer reaches it
         # screenshots: true,          # show new screenshots in it
+        # airdrop: true,              # AirDrop from the notch, and a card for files received by AirDrop
+        # media: true,                # the player for whatever is playing, when the notch opens
+        # calendar: true,             # the week and today's events, when the notch opens
+        # volume: true,               # the notch takes the volume keys and shows the level
+        # brightness: true,           # the notch takes the brightness keys and shows the level
+        # battery: true,              # show charging, fully charged and low battery
+        # notifications: true,        # show other apps' notifications (needs Full Disk Access)
     }
 }
 

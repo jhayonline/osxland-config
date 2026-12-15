@@ -64,5 +64,6 @@ function other() -> list<Bind> {
         { mods: [Super], key: Tab, action: CycleWorkspace(1) },
         { mods: [Super, Shift], key: Tab, action: CycleWorkspace(-1) },
         { mods: [Super], key: Grave, action: FocusMenuBar },
+        { mods: [Shift], key: Space, action: ToggleNotch },
     ]
 }
