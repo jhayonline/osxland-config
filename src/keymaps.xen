@@ -1,0 +1,68 @@
+grab { Bind, Key, Direction, digit } from "osxland"
+
+# Mods are Super, Shift, Ctrl, Alt and Cmd. Apps go by name ("Ghostty") or bundle id.
+
+const TERMINAL: string = "Ghostty"
+const BROWSER: string = "Safari"
+
+export function keymaps() -> list<Bind> {
+    return apps() + arrows() + vim_keys() + workspaces() + other()
+}
+
+function apps() -> list<Bind> {
+    let new_window: string = "osascript -e 'if application \"{TERMINAL}\" is running then' -e 'tell application \"{TERMINAL}\" to new window' -e 'end if' -e 'tell application \"{TERMINAL}\" to activate'"
+    return [
+        { mods: [Super], key: Return, action: Exec({ run: new_window, label: "New {TERMINAL} window" }) },
+        { mods: [Super], key: B, action: App(BROWSER) },
+        { mods: [Super, Shift], key: F, action: App("Finder") },
+    ]
+}
+
+function arrows() -> list<Bind> {
+    let keys: list<tuple<Key, Direction>> = [(ArrowLeft, Left), (ArrowDown, Down), (ArrowUp, Up), (ArrowRight, Right)]
+    return keys.flat_map(fn(pair: tuple<Key, Direction>) -> list<Bind> => [
+        { mods: [Super], key: pair[0], action: MoveFocus(pair[1]) },
+        { mods: [Super, Shift], key: pair[0], action: SwapWindow(pair[1]) },
+        { mods: [Super, Ctrl], key: pair[0], action: MoveToMonitor(pair[1]) },
+        { mods: [Super, Shift, Ctrl], key: pair[0], action: Resize(pair[1]) },
+    ])
+}
+
+function vim_keys() -> list<Bind> {
+    let keys: list<tuple<Key, Direction>> = [(H, Left), (J, Down), (K, Up), (L, Right)]
+    return keys.flat_map(fn(pair: tuple<Key, Direction>) -> list<Bind> => [
+        { mods: [Super], key: pair[0], action: MoveFocus(pair[1]) },
+        { mods: [Super, Shift], key: pair[0], action: SwapWindow(pair[1]) },
+    ])
+}
+
+function workspaces() -> list<Bind> {
+    return range(1, 11).flat_map(fn(i: i32) -> list<Bind> => [
+        { mods: [Super], key: digit(i), action: Workspace(i) },
+        { mods: [Super, Shift], key: digit(i), action: MoveToWorkspace(i) },
+        { mods: [Super, Shift, Ctrl], key: digit(i), action: MoveToWorkspaceAndFollow(i) },
+    ])
+}
+
+function other() -> list<Bind> {
+    return [
+        { mods: [Super], key: BracketRight, action: CycleFocus(1) },
+        { mods: [Super], key: BracketLeft, action: CycleFocus(-1) },
+        { mods: [Super, Ctrl], key: S, action: SaveLayout },
+        { mods: [Super, Ctrl], key: R, action: RestoreLayout },
+        { mods: [Super], key: R, action: RetileAll },
+        { mods: [Super], key: T, action: ToggleFloating },
+        { mods: [Super], key: E, action: ToggleSplit },
+        { mods: [Super], key: Slash, action: ShowKeybinds },
+        { mods: [Super], key: O, action: Overview },
+        { mods: [Super], key: P, action: PauseTiling },
+        { mods: [Super], key: F, action: Maximize },
+        { mods: [Super, Shift], key: T, action: FocusFloating },
+        { mods: [Super], key: S, action: Scratchpad },
+        { mods: [Super, Shift], key: S, action: MoveToScratchpad },
+        { mods: [Super], key: W, action: Close },
+        { mods: [Super], key: Tab, action: CycleWorkspace(1) },
+        { mods: [Super, Shift], key: Tab, action: CycleWorkspace(-1) },
+        { mods: [Super], key: Grave, action: FocusMenuBar },
+    ]
+}

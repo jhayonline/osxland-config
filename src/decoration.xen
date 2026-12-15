@@ -1,0 +1,40 @@
+grab { Decoration, Animations } from "osxland"
+
+# Every line starting with # is an option left at its default.
+# Remove the # to use it. Fields with Some(...) are optional: write Some(value).
+
+export function decoration() -> Decoration {
+    return {
+        focus: Lens,                       # Lens, Corners or Off
+        # focus_color: "#000000",          # colour of the Lens and the corners
+        # animate: true,                   # glide the focus indicator between windows
+        # flash_on_focus: true,            # brief flash when focus moves
+
+        # Window border instead of (or as well as) the focus indicator
+        # border: true,
+        # border_color: Some("#ffffff"),
+
+        # Floating windows get their own outline
+        # floating_color: Some("#888888"),
+
+        # Window corner radius OsXLand assumes when it draws around a window
+        # rounding: Some(12),
+
+        # Corners style only: shape of the four corner marks
+        # corner_radius: Some(10),
+        # corner_thickness: Some(3.0),
+        # corner_length: Some(24),
+
+        # Dim every window except the focused one
+        # dim_inactive: true,
+        # dim_strength: 0.135,             # 0.0 (none) to 1.0 (black)
+        # fade_seconds: 0.13,              # how long dimming and borders take to fade
+    }
+}
+
+export function animations() -> Animations {
+    return {
+        workspace_switch: Slide,           # Slide or Cut
+        workspace_switch_ms: 220,          # 50 to 1000
+    }
+}

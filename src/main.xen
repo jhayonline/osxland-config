@@ -1,0 +1,32 @@
+grab { Config, emit } from "osxland"
+grab { input, general } from "settings"
+grab { keymaps } from "keymaps"
+grab { decoration, animations } from "decoration"
+grab { rules } from "rules"
+grab { monitors } from "monitors"
+grab { notch, scratchpads, overlay, status } from "extras"
+
+# OsXLand reads this config. Save any file in src/ and OsXLand reloads within a second.
+# This file only puts the pieces together:
+#   settings.xen    the SUPER key, mouse, gaps and launch behaviour
+#   keymaps.xen     every keybind
+#   decoration.xen  focus indicator, borders, dimming and animations
+#   rules.xen       which apps float, never tile, or live on their own workspace
+#   monitors.xen    which workspaces live on which screen
+#   extras.xen      notch, scratchpads, overlays and the status bar export
+
+function main() -> i32 {
+    return emit(Config {
+        input: input(),
+        general: general(),
+        binds: keymaps(),
+        decoration: decoration(),
+        animations: animations(),
+        rules: rules(),
+        monitors: monitors(),
+        notch: notch(),
+        scratchpads: scratchpads(),
+        overlay: overlay(),
+        status: status(),
+    })
+}

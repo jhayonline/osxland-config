@@ -1,0 +1,28 @@
+grab { Input, General } from "osxland"
+
+# Every line starting with # is an option left at its default.
+# Remove the # to use it. Fields with Some(...) are optional: write Some(value).
+
+export function input() -> Input {
+    return {
+        # super_key: CapsLock,                  # CapsLock, Tab, Grave, Backslash, F13–F20,
+                                                # or a single side of Shift, Ctrl, Alt or Cmd
+        double_tap_super_toggles_caps_lock: true,
+        # focus_follows_mouse: true,            # focus the window under the pointer
+        # hover_rate_hz: 120,                   # how often the pointer is checked
+        # swipe_between_workspaces: true,       # three-finger swipe changes workspace
+        # natural_swipe: false,                 # swipe direction follows the content
+    }
+}
+
+export function general() -> General {
+    return {
+        gaps_in: 8,                             # space between tiled windows
+        gaps_out: 8,                            # space around the screen edges
+        keep_floating_in_front: true,
+        # keep_cursor_on_workspace_switch: false,  # true leaves the pointer where it is
+        # restore_layout_on_launch: false,      # rebuild the last saved layout at start
+        # launch_at_login: Some(true),          # left out: OsXLand leaves this setting alone
+        # accept_links: false,                  # let other apps send osxland:// actions
+    }
+}

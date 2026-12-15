@@ -1,0 +1,22 @@
+grab { Monitor } from "osxland"
+
+# One entry per screen, by the name macOS gives it (System Settings → Displays).
+# With no entries, every screen shares workspaces 1–10 the usual way.
+# Remove the # in front of an entry to use it.
+
+export function monitors() -> list<Monitor> {
+    let screens: list<Monitor> = [
+        # {
+        #     name: "Built-in Retina Display",
+        #     workspaces: [1, 2, 3, 4, 5],     # these workspaces live on this screen
+        #     gaps_out: Some(8),               # space around the edges of this screen
+        #     max_splits: Some(3),             # most windows tiled side by side here
+        #     tile: true,                      # false leaves this screen untiled
+        # },
+        # {
+        #     name: "DELL U2720Q",
+        #     workspaces: [6, 7, 8, 9, 10],
+        # },
+    ]
+    return screens
+}

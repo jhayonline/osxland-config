@@ -1,0 +1,7 @@
+[package]
+name = "osxland-config"
+version = "0.1.0"
+edition = "2027"
+
+[dependencies]
+osxland = { path = "/Users/samueltagoe/Library/Application Support/OsXLand/xenith/osxland" }
