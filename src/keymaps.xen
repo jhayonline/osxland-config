@@ -6,7 +6,25 @@ const TERMINAL: string = "Ghostty"
 const BROWSER: string = "Safari"
 
 export function keymaps() -> list<Bind> {
-    return apps() + arrows() + vim_keys() + workspaces() + other()
+    return apps() + menus() + arrows() + vim_keys() + workspaces() + other()
+}
+
+# The menu bar's own menus, clicked through System Events. Control Center and Wi-Fi
+# close on a second click; an open app menu doesn't, so the Apple menu bind presses
+# Escape when it is already open.
+function menus() -> list<Bind> {
+    let apple: string = "osascript -e 'tell application \"System Events\"' -e 'set m to menu bar item 1 of menu bar 1 of (first application process whose frontmost is true)' -e 'if selected of m then' -e 'key code 53' -e 'else' -e 'click m' -e 'end if' -e 'end tell'"
+    return [
+        menu_extra(C, "com.apple.menuextra.controlcenter", "Control Center"),
+        menu_extra(W, "com.apple.menuextra.wifi", "Wi-Fi"),
+        { mods: [Super], key: A, action: Exec({ run: apple, label: "Apple menu" }) },
+    ]
+}
+
+# Clicks a status item next to the clock, found by its identifier.
+function menu_extra(key: Key, id: string, label: string) -> Bind {
+    let run: string = "osascript -e 'tell application \"System Events\" to tell process \"ControlCenter\"' -e 'repeat with i in menu bar items of menu bar 1' -e 'try' -e 'if value of attribute \"AXIdentifier\" of i is \"{id}\" then click i' -e 'end try' -e 'end repeat' -e 'end tell'"
+    return { mods: [Super], key: key, action: Exec({ run: run, label: label }) }
 }
 
 function apps() -> list<Bind> {
@@ -15,6 +33,7 @@ function apps() -> list<Bind> {
         { mods: [Super], key: Return, action: Exec({ run: new_window, label: "New {TERMINAL} window" }) },
         { mods: [Super], key: B, action: App(BROWSER) },
         { mods: [Super, Shift], key: F, action: App("Finder") },
+        { mods: [Super], key: Space, action: App("com.apple.apps.launcher") },
     ]
 }
 
@@ -60,10 +79,9 @@ function other() -> list<Bind> {
         { mods: [Super, Shift], key: T, action: FocusFloating },
         { mods: [Super], key: S, action: Scratchpad },
         { mods: [Super, Shift], key: S, action: MoveToScratchpad },
-        { mods: [Super], key: W, action: Close },
         { mods: [Super], key: Tab, action: CycleWorkspace(1) },
         { mods: [Super, Shift], key: Tab, action: CycleWorkspace(-1) },
         { mods: [Super], key: Grave, action: FocusMenuBar },
-        { mods: [Shift], key: Space, action: ToggleNotch },
+        { mods: [Super], key: M, action: ToggleNotch },
     ]
 }
