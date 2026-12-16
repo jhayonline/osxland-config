@@ -15,6 +15,9 @@ export function notch() -> Notch {
         # brightness: true,           # the notch takes the brightness keys and shows the level
         # battery: true,              # show charging, fully charged and low battery
         # recording: true,            # a red dot and the time while the screen is recorded
+        # calls: true,                # the calling app and how long the call has run
+        # camera: true,               # a green camera while the camera is on
+        # microphone: true,           # an orange mic and the app using it
         # notifications: true,        # show other apps' notifications (needs Full Disk Access)
     }
 }
