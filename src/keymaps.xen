@@ -1,4 +1,4 @@
-grab { Bind, Key, Direction, digit } from "osxland"
+grab { Bind, Key, Mod, Direction, digit } from "osxland"
 
 # Mods are Super, Shift, Ctrl, Alt and Cmd. Apps go by name ("Ghostty") or bundle id.
 
@@ -15,16 +15,16 @@ export function keymaps() -> list<Bind> {
 function menus() -> list<Bind> {
     let apple: string = "osascript -e 'tell application \"System Events\"' -e 'set m to menu bar item 1 of menu bar 1 of (first application process whose frontmost is true)' -e 'if selected of m then' -e 'key code 53' -e 'else' -e 'click m' -e 'end if' -e 'end tell'"
     return [
-        menu_extra(C, "com.apple.menuextra.controlcenter", "Control Center"),
-        menu_extra(W, "com.apple.menuextra.wifi", "Wi-Fi"),
+        menu_extra([Super], C, "com.apple.menuextra.controlcenter", "Control Center"),
+        menu_extra([Super, Shift], W, "com.apple.menuextra.wifi", "Wi-Fi"),
         { mods: [Super], key: A, action: Exec({ run: apple, label: "Apple menu" }) },
     ]
 }
 
 # Clicks a status item next to the clock, found by its identifier.
-function menu_extra(key: Key, id: string, label: string) -> Bind {
+function menu_extra(mods: list<Mod>, key: Key, id: string, label: string) -> Bind {
     let run: string = "osascript -e 'tell application \"System Events\" to tell process \"ControlCenter\"' -e 'repeat with i in menu bar items of menu bar 1' -e 'try' -e 'if value of attribute \"AXIdentifier\" of i is \"{id}\" then click i' -e 'end try' -e 'end repeat' -e 'end tell'"
-    return { mods: [Super], key: key, action: Exec({ run: run, label: label }) }
+    return { mods: mods, key: key, action: Exec({ run: run, label: label }) }
 }
 
 function apps() -> list<Bind> {
@@ -79,6 +79,7 @@ function other() -> list<Bind> {
         { mods: [Super, Shift], key: T, action: FocusFloating },
         { mods: [Super], key: S, action: Scratchpad },
         { mods: [Super, Shift], key: S, action: MoveToScratchpad },
+        { mods: [Super], key: W, action: Close },
         { mods: [Super], key: Tab, action: CycleWorkspace(1) },
         { mods: [Super, Shift], key: Tab, action: CycleWorkspace(-1) },
         { mods: [Super], key: Grave, action: FocusMenuBar },
