@@ -19,20 +19,20 @@ function apps() -> list<Bind> {
 }
 
 function arrows() -> list<Bind> {
-    let keys: list<tuple<Key, Direction>> = [(ArrowLeft, Left), (ArrowDown, Down), (ArrowUp, Up), (ArrowRight, Right)]
+    return directions([(ArrowLeft, Left), (ArrowDown, Down), (ArrowUp, Up), (ArrowRight, Right)])
+}
+
+function vim_keys() -> list<Bind> {
+    return directions([(H, Left), (J, Down), (K, Up), (L, Right)])
+}
+
+# The same four binds for the arrow keys and for hjkl.
+function directions(keys: list<tuple<Key, Direction>>) -> list<Bind> {
     return keys.flat_map(fn(pair: tuple<Key, Direction>) -> list<Bind> => [
         { mods: [Super], key: pair[0], action: MoveFocus(pair[1]) },
         { mods: [Super, Shift], key: pair[0], action: SwapWindow(pair[1]) },
         { mods: [Super, Ctrl], key: pair[0], action: MoveToMonitor(pair[1]) },
         { mods: [Super, Shift, Ctrl], key: pair[0], action: Resize(pair[1]) },
-    ])
-}
-
-function vim_keys() -> list<Bind> {
-    let keys: list<tuple<Key, Direction>> = [(H, Left), (J, Down), (K, Up), (L, Right)]
-    return keys.flat_map(fn(pair: tuple<Key, Direction>) -> list<Bind> => [
-        { mods: [Super], key: pair[0], action: MoveFocus(pair[1]) },
-        { mods: [Super, Shift], key: pair[0], action: SwapWindow(pair[1]) },
     ])
 }
 
