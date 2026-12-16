@@ -18,6 +18,11 @@ export function notch() -> Notch {
         # calls: true,                # the calling app and how long the call has run
         # camera: true,               # a green camera while the camera is on
         # microphone: true,           # an orange mic and the app using it
+        # timer: true,                # a countdown in the ears; presets in the open notch
+        # downloads: true,            # downloads in progress, with a ring and percentage
+        # tray: true,                 # keep files dropped on the notch's right half
+        # lock: true,                 # lock and Touch ID unlock animation
+        # haptics: true,              # trackpad feedback when the notch opens and snaps
         # notifications: true,        # show other apps' notifications (needs Full Disk Access)
     }
 }
