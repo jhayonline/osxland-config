@@ -29,9 +29,10 @@ function menu_extra(mods: list<Mod>, key: Key, id: string, label: string) -> Bin
 
 function apps() -> list<Bind> {
     let new_window: string = "osascript -e 'if application \"{TERMINAL}\" is running then' -e 'tell application \"{TERMINAL}\" to new window' -e 'end if' -e 'tell application \"{TERMINAL}\" to activate'"
+    let new_browser: string = "osascript -e 'if application \"{BROWSER}\" is running then' -e 'tell application \"{BROWSER}\" to make new document' -e 'end if' -e 'tell application \"{BROWSER}\" to activate'"
     return [
         { mods: [Super], key: Return, action: Exec({ run: new_window, label: "New {TERMINAL} window" }) },
-        { mods: [Super], key: B, action: App(BROWSER) },
+        { mods: [Super], key: B, action: Exec({ run: new_browser, label: "New {BROWSER} window" }) },
         { mods: [Super, Shift], key: F, action: App("Finder") },
         { mods: [Super], key: Space, action: App("com.apple.apps.launcher") },
     ]
