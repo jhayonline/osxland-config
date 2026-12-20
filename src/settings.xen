@@ -1,4 +1,4 @@
-grab { Input, General } from "osxland"
+grab { Input, General } from "osxland";
 
 # Every line starting with # is an option left at its default.
 # Remove the # to use it. Fields with Some(...) are optional: write Some(value).
@@ -12,7 +12,7 @@ export function input() -> Input {
         # hover_rate_hz: 120,                   # how often the pointer is checked
         # swipe_between_workspaces: true,       # three-finger swipe changes workspace
         # natural_swipe: false,                 # swipe direction follows the content
-    }
+    };
 }
 
 export function general() -> General {
@@ -24,5 +24,5 @@ export function general() -> General {
         # restore_layout_on_launch: false,      # rebuild the last saved layout at start
         # launch_at_login: Some(true),          # left out: OsXLand leaves this setting alone
         # accept_links: false,                  # let other apps send osxland:// actions
-    }
+    };
 }

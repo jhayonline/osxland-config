@@ -1,50 +1,50 @@
-grab { Bind, Key, Mod, Direction, digit } from "osxland"
+grab { Bind, Key, Mod, Direction, digit } from "osxland";
 
 # Mods are Super, Shift, Ctrl, Alt and Cmd. Apps go by name ("Ghostty") or bundle id.
 
-const TERMINAL: string = "Ghostty"
-const BROWSER: string = "Safari"
+const TERMINAL: string = "Ghostty";
+const BROWSER: string = "Safari";
 
 export function keymaps() -> list<Bind> {
-    return apps() + menus() + arrows() + vim_keys() + workspaces() + other()
+    return apps() + menus() + arrows() + vim_keys() + workspaces() + other();
 }
 
 # The menu bar's own menus, clicked through System Events. Control Center and Wi-Fi
 # close on a second click; an open app menu doesn't, so the Apple menu bind presses
 # Escape when it is already open.
 function menus() -> list<Bind> {
-    let apple: string = "osascript -e 'tell application \"System Events\"' -e 'set m to menu bar item 1 of menu bar 1 of (first application process whose frontmost is true)' -e 'if selected of m then' -e 'key code 53' -e 'else' -e 'click m' -e 'end if' -e 'end tell'"
+    let apple: string = "osascript -e 'tell application \"System Events\"' -e 'set m to menu bar item 1 of menu bar 1 of (first application process whose frontmost is true)' -e 'if selected of m then' -e 'key code 53' -e 'else' -e 'click m' -e 'end if' -e 'end tell'";
     return [
         menu_extra([Super], C, "com.apple.menuextra.controlcenter", "Control Center"),
         menu_extra([Super, Shift], W, "com.apple.menuextra.wifi", "Wi-Fi"),
         { mods: [Super], key: A, action: Exec({ run: apple, label: "Apple menu" }) },
-    ]
+    ];
 }
 
 # Clicks a status item next to the clock, found by its identifier.
 function menu_extra(mods: list<Mod>, key: Key, id: string, label: string) -> Bind {
-    let run: string = "osascript -e 'tell application \"System Events\" to tell process \"ControlCenter\"' -e 'repeat with i in menu bar items of menu bar 1' -e 'try' -e 'if value of attribute \"AXIdentifier\" of i is \"{id}\" then click i' -e 'end try' -e 'end repeat' -e 'end tell'"
-    return { mods: mods, key: key, action: Exec({ run: run, label: label }) }
+    let run: string = "osascript -e 'tell application \"System Events\" to tell process \"ControlCenter\"' -e 'repeat with i in menu bar items of menu bar 1' -e 'try' -e 'if value of attribute \"AXIdentifier\" of i is \"{id}\" then click i' -e 'end try' -e 'end repeat' -e 'end tell'";
+    return { mods: mods, key: key, action: Exec({ run: run, label: label }) };
 }
 
 function apps() -> list<Bind> {
-    let new_window: string = "osascript -e 'if application \"{TERMINAL}\" is running then' -e 'tell application \"{TERMINAL}\" to new window' -e 'end if' -e 'tell application \"{TERMINAL}\" to activate'"
-    let new_browser: string = "osascript -e 'if application \"{BROWSER}\" is running then' -e 'tell application \"{BROWSER}\" to make new document' -e 'end if' -e 'tell application \"{BROWSER}\" to activate'"
+    let new_window: string = "osascript -e 'if application \"{TERMINAL}\" is running then' -e 'tell application \"{TERMINAL}\" to new window' -e 'end if' -e 'tell application \"{TERMINAL}\" to activate'";
+    let new_browser: string = "osascript -e 'if application \"{BROWSER}\" is running then' -e 'tell application \"{BROWSER}\" to make new document' -e 'end if' -e 'tell application \"{BROWSER}\" to activate'";
     return [
         { mods: [Super], key: Return, action: Exec({ run: new_window, label: "New {TERMINAL} window" }) },
         { mods: [Super], key: B, action: Exec({ run: new_browser, label: "New {BROWSER} window" }) },
         { mods: [Super, Shift], key: F, action: App("Finder") },
         { mods: [Super, Shift], key: M, action: App("Kino") },
         { mods: [Super], key: Space, action: App("com.apple.apps.launcher") },
-    ]
+    ];
 }
 
 function arrows() -> list<Bind> {
-    return directions([(ArrowLeft, Left), (ArrowDown, Down), (ArrowUp, Up), (ArrowRight, Right)])
+    return directions([(ArrowLeft, Left), (ArrowDown, Down), (ArrowUp, Up), (ArrowRight, Right)]);
 }
 
 function vim_keys() -> list<Bind> {
-    return directions([(H, Left), (J, Down), (K, Up), (L, Right)])
+    return directions([(H, Left), (J, Down), (K, Up), (L, Right)]);
 }
 
 # The same four binds for the arrow keys and for hjkl.
@@ -54,7 +54,7 @@ function directions(keys: list<tuple<Key, Direction>>) -> list<Bind> {
         { mods: [Super, Shift], key: pair[0], action: SwapWindow(pair[1]) },
         { mods: [Super, Ctrl], key: pair[0], action: MoveToMonitor(pair[1]) },
         { mods: [Super, Shift, Ctrl], key: pair[0], action: Resize(pair[1]) },
-    ])
+    ]);
 }
 
 function workspaces() -> list<Bind> {
@@ -62,7 +62,7 @@ function workspaces() -> list<Bind> {
         { mods: [Super], key: digit(i), action: Workspace(i) },
         { mods: [Super, Shift], key: digit(i), action: MoveToWorkspace(i) },
         { mods: [Super, Shift, Ctrl], key: digit(i), action: MoveToWorkspaceAndFollow(i) },
-    ])
+    ]);
 }
 
 function other() -> list<Bind> {
@@ -86,5 +86,5 @@ function other() -> list<Bind> {
         { mods: [Super, Shift], key: Tab, action: CycleWorkspace(-1) },
         { mods: [Super], key: Grave, action: FocusMenuBar },
         { mods: [Super], key: M, action: ToggleNotch },
-    ]
+    ];
 }

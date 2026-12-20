@@ -1,10 +1,10 @@
-grab { Config, emit } from "osxland"
-grab { input, general } from "settings"
-grab { keymaps } from "keymaps"
-grab { decoration, animations } from "decoration"
-grab { rules } from "rules"
-grab { monitors } from "monitors"
-grab { notch, scratchpads, overlay, status } from "extras"
+grab { Config, emit } from "osxland";
+grab { input, general } from "settings";
+grab { keymaps } from "keymaps";
+grab { decoration, animations } from "decoration";
+grab { rules } from "rules";
+grab { monitors } from "monitors";
+grab { notch, scratchpads, overlay, status } from "extras";
 
 # OsXLand reads this config. Save any file in src/ and OsXLand reloads within a second.
 # This file only puts the pieces together:
@@ -28,5 +28,5 @@ function main() -> i32 {
         scratchpads: scratchpads(),
         overlay: overlay(),
         status: status(),
-    })
+    });
 }

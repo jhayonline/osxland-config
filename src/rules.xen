@@ -1,4 +1,4 @@
-grab { Rules } from "osxland"
+grab { Rules } from "osxland";
 
 # Apps go by name ("Spotify") or bundle id ("com.spotify.client").
 # Remove the # in front of a line to use it.
@@ -23,5 +23,5 @@ export function rules() -> Rules {
         # Apps OsXLand never tiles. Setting this replaces the default list,
         # so keep FaceTime and System Settings in it if you want them left alone.
         # never_tile: ["FaceTime", "System Settings", "Photo Booth"],
-    }
+    };
 }

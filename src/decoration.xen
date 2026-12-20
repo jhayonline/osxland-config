@@ -1,4 +1,4 @@
-grab { Decoration, Animations } from "osxland"
+grab { Decoration, Animations } from "osxland";
 
 # Every line starting with # is an option left at its default.
 # Remove the # to use it. Fields with Some(...) are optional: write Some(value).
@@ -29,12 +29,12 @@ export function decoration() -> Decoration {
         # dim_inactive: true,
         # dim_strength: 0.135,             # 0.0 (none) to 1.0 (black)
         # fade_seconds: 0.13,              # how long dimming and borders take to fade
-    }
+    };
 }
 
 export function animations() -> Animations {
     return {
         workspace_switch: Slide,           # Slide or Cut
         workspace_switch_ms: 220,          # 50 to 1000
-    }
+    };
 }

@@ -1,4 +1,4 @@
-grab { Monitor } from "osxland"
+grab { Monitor } from "osxland";
 
 # One entry per screen, by the name macOS gives it (System Settings → Displays).
 # With no entries, every screen shares workspaces 1–10 the usual way.
@@ -17,6 +17,6 @@ export function monitors() -> list<Monitor> {
         #     name: "DELL U2720Q",
         #     workspaces: [6, 7, 8, 9, 10],
         # },
-    ]
-    return screens
+    ];
+    return screens;
 }

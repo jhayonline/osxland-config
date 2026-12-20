@@ -1,4 +1,4 @@
-grab { Notch, Scratchpads, Overlay, Status } from "osxland"
+grab { Notch, Scratchpads, Overlay, Status } from "osxland";
 
 # Every line starting with # is an option left at its default.
 # Remove the # to use it. Fields with Some(...) are optional: write Some(value).
@@ -24,7 +24,7 @@ export function notch() -> Notch {
         # lock: true,                 # lock and Touch ID unlock animation
         # haptics: true,              # trackpad feedback when the notch opens and snaps
         # notifications: true,        # show other apps' notifications (needs Full Disk Access)
-    }
+    };
 }
 
 export function scratchpads() -> Scratchpads {
@@ -32,19 +32,19 @@ export function scratchpads() -> Scratchpads {
         # tile: true,                 # tile windows in a scratchpad instead of floating them
         # inset: 0.06,                # how far the scratchpad sits in from the screen edges
         # names: { "1": "notes", "2": "music" },   # custom scratchpads, used by CustomScratchpad(n)
-    }
+    };
 }
 
 export function overlay() -> Overlay {
     return {
         # appearance: System,         # System, Light or Dark, for the overview and keybind list
         # accent: Some("#7aa2f7"),
-    }
+    };
 }
 
 export function status() -> Status {
     return {
         # export_state: true,                        # write state.json for a status bar
         # on_change: Some("sketchybar --trigger osxland_change"),   # run on every change
-    }
+    };
 }
