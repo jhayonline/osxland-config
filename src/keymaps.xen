@@ -34,6 +34,7 @@ function apps() -> list<Bind> {
         { mods: [Super], key: Return, action: Exec({ run: new_window, label: "New {TERMINAL} window" }) },
         { mods: [Super], key: B, action: Exec({ run: new_browser, label: "New {BROWSER} window" }) },
         { mods: [Super, Shift], key: F, action: App("Finder") },
+        { mods: [Super, Shift], key: M, action: App("Kino") },
         { mods: [Super], key: Space, action: App("com.apple.apps.launcher") },
     ]
 }
