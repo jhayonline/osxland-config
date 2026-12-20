@@ -6,13 +6,13 @@ what it prints. OsXLand never writes to this folder; you edit it yourself.
 
 ## Install Xenith
 
-OsXLand needs Xenith 0.4.0 or newer on your `PATH`.
+This config needs Xenith 0.5.0 or newer on your `PATH`.
 
 ```sh
 xcode-select --install                     # skip if the Command Line Tools are already installed
 brew install openssl
 brew install jhayonline/xenith/xenith      # installs xenith and xenith-analyzer
-xenith --version                           # xenith 0.4.0 (edition 2027) or newer
+xenith --version                           # xenith 0.5.0 (edition 2028) or newer
 xenith doctor                              # builds and runs a test program
 ```
 
@@ -92,14 +92,16 @@ workspace_switch_ms: 320,
 
 ## Things Xenith is strict about
 
+- **Statements end with `;`.** So do `grab` and `const`. A function or anything else that ends
+  with a block doesn't need one. The conditions of `if` and `while` go in parentheses.
 - **Optional fields need `Some(...)`.** Fields such as `border_color` or `launch_at_login` are
   optional, so write `border_color: Some("#ffffff")`. Plain `"#ffffff"` is a type error (XEN2001).
 - **Empty lists need a type.** `return []` fails; name it first:
-  `let screens: list<Monitor> = []` and `return screens`.
+  `let screens: list<Monitor> = [];` and `return screens;`.
 - **Numbers do not mix.** `dim_strength: 0.2` is a float and `gaps_in: 8` is an integer.
   `gaps_in: 8.0` is an error.
 - **A new file has to be imported.** A function in `src/foo.xen` must be marked `export` and
-  brought into another file with `grab { name } from "foo"`.
+  brought into another file with `grab { name } from "foo";`.
 
 ## Checking your config by hand
 
